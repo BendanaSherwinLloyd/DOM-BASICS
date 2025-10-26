@@ -1,45 +1,106 @@
+@import url(https://fonts.google.com/share?selection.family=Archivo+Black);
 @import "tailwindcss";
 
-.body{
-    @apply bg-blue-500
+@theme{
+    --font-archivoblack: "Archivo Black", sans-serif;
+}
+
+animation: var(--animate-bounce); /* bounce 1s infinite */
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
 }
 
 .header{
-    @apply text-center font-bold text-3xl m-10
+    @apply 
+    xl:text-[#F5F5DC] 
+    text-center 
+    font-bold 
+    text-4xl 
+    m-10
+    font-archivoblack   
+    md:text-black  
 }
 
-.container{
-    @apply bg-blue-200 rounded-lg m-10 p-5 shadow-md
+.main-container{
+    @apply
+    grid   
+    gap-6
+    m-10
+    flex
+    flex-wrap
+    md:grid-cols-2
 }
 
-#title1{
-    @apply text-white text-2xl text-center
+.title{
+    @apply 
+    text-3xl 
+    text-center
+    font-bold 
+    mt-2
+    mb-5 
+    font-archivoblack
+    animate-bounce
 }
 
-#title2{
-    @apply text-white text-2xl text-center
+.card{
+    @apply 
+    grid 
+    grid-cols-3 
+    gap-5
 }
 
-.grid{
-    @apply grid grid-cols-4 gap-4 grid-rows-4
+.grid1{
+    @apply 
+    bg-[#F5F5DC] 
+    p-5
+    rounded-lg
+    shadow-md
+    border-5
+    border-solid   
 }
 
-.product1{
-    @apply bg-green-200 rounded-lg shadow-md text-center
+.grid2{
+    @apply 
+    bg-[#F5F5DC] 
+    p-5
+    rounded-lg
+    shadow-md
+    border-5
+    border-solid
 }
 
-.product2{
-    @apply bg-green-200 rounded-lg shadow-md text-center
+.product{
+    @apply 
+    bg-[#698DC9] 
+    rounded-lg 
+    shadow-md 
+    text-center 
+    p-8
+    hover:bg-[darkblue] 
+    cursor-pointer
+    border-2
+    border-solid
+    transition 
+    delay-150 
+    duration-300 
+    ease-in-out 
+    hover:-translate-y-1 
+    hover:scale-105
 }
 
-.product3{
-    @apply bg-green-200 rounded-lg shadow-md text-center
-}
+.name{
+    @apply
+    font-bold
+    text-lg
+    underline
+    decoration-2  
+}    
 
-.product4{
-    @apply bg-green-200 rounded-lg shadow-md text-center
-}
-
-.product5{
-    @apply bg-green-200 rounded-lg shadow-md text-center
-}
