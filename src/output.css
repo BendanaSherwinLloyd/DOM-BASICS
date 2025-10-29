@@ -1,5 +1,6 @@
 /*! tailwindcss v4.1.16 | MIT License | https://tailwindcss.com */
 @import url(https://fonts.google.com/share?selection.family=Archivo+Black);
+@import url(https://fonts.googleapis.com/css2?family=Gravitas+One&display=swap);
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
@@ -8,6 +9,10 @@
       "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-pink-500: oklch(65.6% 0.241 354.308);
+    --color-pink-600: oklch(59.2% 0.249 0.584);
     --color-black: #000;
     --spacing: 0.25rem;
     --text-lg: 1.125rem;
@@ -25,6 +30,7 @@
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --font-archivoblack: "Archivo Black", sans-serif;
+    --font-gravitasone: "Gravitas One", sans-serif;
   }
 }
 @layer base {
@@ -176,8 +182,52 @@
   }
 }
 @layer utilities {
+  .flex {
+    display: flex;
+  }
+  .table {
+    display: table;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .resize {
+    resize: both;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
   .bg-\[\#4370BC\] {
     background-color: #4370BC;
+  }
+  .bg-blue-500 {
+    background-color: var(--color-blue-500);
+  }
+  .bg-pink-500 {
+    background-color: var(--color-pink-500);
+  }
+  .bg-pink-600 {
+    background-color: var(--color-pink-600);
+  }
+  .bg-red-500 {
+    background-color: var(--color-red-500);
+  }
+  .p-10 {
+    padding: calc(var(--spacing) * 10);
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
   }
 }
 animation: var(--animate-bounce);
@@ -194,13 +244,16 @@ animation: var(--animate-bounce);
 .header {
   margin: calc(var(--spacing) * 10);
   text-align: center;
-  font-family: var(--font-archivoblack);
+  font-family: var(--font-gravitasone);
   font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
   --tw-font-weight: var(--font-weight-bold);
   font-weight: var(--font-weight-bold);
   @media (width >= 48rem) {
     color: var(--color-black);
+  }
+  @media (width >= 64rem) {
+    color: #F5F5DC;
   }
   @media (width >= 80rem) {
     color: #F5F5DC;
@@ -302,7 +355,23 @@ animation: var(--animate-bounce);
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
 }
-@property --tw-font-weight {
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
   syntax: "*";
   inherits: false;
 }
@@ -310,6 +379,15 @@ animation: var(--animate-bounce);
   syntax: "*";
   inherits: false;
   initial-value: solid;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
 }
 @property --tw-shadow {
   syntax: "*";
@@ -427,8 +505,14 @@ animation: var(--animate-bounce);
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-font-weight: initial;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-border-style: solid;
+      --tw-outline-style: solid;
+      --tw-font-weight: initial;
       --tw-shadow: 0 0 #0000;
       --tw-shadow-color: initial;
       --tw-shadow-alpha: 100%;

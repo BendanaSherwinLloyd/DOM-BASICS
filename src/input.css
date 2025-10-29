@@ -1,8 +1,10 @@
 @import url(https://fonts.google.com/share?selection.family=Archivo+Black);
+@import url(https://fonts.googleapis.com/css2?family=Gravitas+One&display=swap);
 @import "tailwindcss";
 
 @theme{
     --font-archivoblack: "Archivo Black", sans-serif;
+    --font-gravitasone: "Gravitas One", sans-serif;
 }
 
 animation: var(--animate-bounce); /* bounce 1s infinite */
@@ -25,8 +27,9 @@ animation: var(--animate-bounce); /* bounce 1s infinite */
     font-bold 
     text-4xl 
     m-10
-    font-archivoblack   
+    font-gravitasone  
     md:text-black  
+    lg:text-[#F5F5DC] 
 }
 
 .main-container{
